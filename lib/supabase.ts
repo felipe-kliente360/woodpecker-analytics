@@ -1,10 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-
-export const supabase = createClient(url, key)
-
 export type Event = {
   id: string
   criado_em: string
@@ -15,6 +10,11 @@ export type Event = {
 }
 
 export async function fetchAllEvents(): Promise<Event[]> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!url || !key) throw new Error('NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY não configuradas')
+
+  const supabase = createClient(url, key)
   const { data, error } = await supabase
     .from('events')
     .select('id, criado_em, evento, user_id, identified, dados')
