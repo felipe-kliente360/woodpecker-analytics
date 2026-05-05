@@ -66,7 +66,7 @@ export function UserJourneyTable({ data }: Props) {
                   <td className="py-2 pr-4">
                     <div>
                       <span className="text-slate-200">
-                        {u.displayName ?? `Anon ${u.userId.slice(0, 8)}`}
+                        {u.displayName ?? u.userId.slice(0, 8)}
                       </span>
                       <div className="flex items-center gap-2 mt-1">
                         <div className="flex-1 bg-slate-700 rounded-full h-1 w-20">
