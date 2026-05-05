@@ -16,7 +16,7 @@ export async function fetchAllEvents(): Promise<Event[]> {
 
   const supabase = createClient(url, key)
   const { data, error } = await supabase
-    .from('events')
+    .from('eventos')
     .select('id, criado_em, evento, user_id, identified, dados')
     .order('criado_em', { ascending: true })
 
